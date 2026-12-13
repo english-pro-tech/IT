@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru"><head>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -271,7 +271,7 @@ transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 .topnav a{display:block;padding:5.4px clamp(7.2px,1.6vw,12.6px);border-radius:899.1px;color:#2B3466;opacity:.72;font-weight:600;font-size:clamp(.78rem,1.5vw,.92rem);line-height:1.2;text-decoration:none;white-space:nowrap;transition:opacity .2s,background .2s}
 .topnav a:hover,.topnav a:focus-visible{opacity:1;background:rgba(43,52,102,.07)}
 .topnav a.on{opacity:1;background:rgba(43,52,102,.10)}
-#course,#trial,#test,#faq{scroll-margin-top:50.4px}
+#course,#me,#trial,#test,#faq{scroll-margin-top:50.4px}
 
 /*cta-like-trial*/
 .trial2{overflow-x:clip;overflow-y:visible}
@@ -492,7 +492,7 @@ transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 <div class="glass bar"><div class="bi"><h3>Готовность к карьерным возможностям</h3><p>Вы научитесь решать рабочие задачи на английском: созвоны, код ревью, фидбек, презентации, переговоры, собеседования и т.д.</p></div><div class="bi"><h3>Свобода и уверенность речи</h3><p>Сможете лучше выражать свои мысли, быстрее находить нужные слова, не бояться говорить, участвовать в обсуждениях и высказывать свое мнение.</p></div><div class="bi"><h3>Система, в которой прогресс неизбежен</h3><p>Проверенная методика, стандарты CEFR, авторские материалы, интерактивная платформа и регулярная практика — всё работает на ваш прогресс.</p></div><div class="bi"><h3>Поддержка, с которой ваш путь легче и приятнее</h3><p>Отвечу на любые вопросы, объясню столько раз, сколько нужно, похвалю за достижения и деликатно исправлю ошибки. Я заинтересована в вашем успехе, так что поддержу и покажу наилучший путь к результату.</p></div></div></div></section>
 
 
-<section class="about"><div class="w">
+<section class="about" id="me"><div class="w">
 <div>
 <h2>Обо мне</h2>
 <p>Меня зовут Юлия. Я сама работала с клиентами из США и Европы, так что знаю об этом не понаслышке.</p>
@@ -579,10 +579,11 @@ root.addEventListener('error',function(e){var im=e.target;if(!im||im.tagName!=='
  if(x<l.length){im.setAttribute('data-x',x);im.src=im.getAttribute('data-n')+'.'+l[x]}
  else{im.style.display='none';im.parentNode.classList.add('miss')}},true);
 var settle=0;
-function centerTest(){var r=root.getBoundingClientRect(),vh=window.innerHeight,top=16,nav=document.querySelector('.topnav');
+function centerTest(instant){var r=root.getBoundingClientRect(),vh=window.innerHeight,top=16,nav=document.querySelector('.topnav');
  if(nav&&window.innerWidth<=700){var nb=nav.getBoundingClientRect().bottom;if(nb>0)top=Math.round(nb)+10}
  var y=r.top+window.pageYOffset-(top+Math.max(0,(vh-top-r.height)/2));
- window.scrollTo({top:Math.max(0,Math.round(y)),behavior:'smooth'})}
+ window.scrollTo({top:Math.max(0,Math.round(y)),behavior:instant===true?'instant':'smooth'})}
+window.__testGo=function(){preload();settle=Date.now();centerTest(true)};
 function top(){settle=Date.now();requestAnimationFrame(centerTest)}
 root.addEventListener('load',function(e){if(e.target.tagName==='IMG'&&Date.now()-settle<1500)centerTest()},true);
 function intro(){lock=false;i=0;score=0;
@@ -710,6 +711,14 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     tryPlay();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<script>
+(function(){var ok={course:1,me:1,trial:1,test:1,faq:1};
+function go(){var h=decodeURIComponent(location.hash.slice(1));if(!ok[h])return;var el=document.getElementById(h);if(!el)return;
+ if(h==='test'&&window.__testGo){window.__testGo();return}
+ var m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;window.scrollTo({top:Math.round(el.getBoundingClientRect().top+window.pageYOffset-m),behavior:'instant'})}
+window.addEventListener('load',function(){if(location.hash){go();setTimeout(go,500)}});
 })();
 </script>
 </body></html>
