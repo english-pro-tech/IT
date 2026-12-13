@@ -271,7 +271,7 @@ transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 .topnav a{display:block;padding:5.4px clamp(7.2px,1.6vw,12.6px);border-radius:899.1px;color:#2B3466;opacity:.72;font-weight:600;font-size:clamp(.78rem,1.5vw,.92rem);line-height:1.2;text-decoration:none;white-space:nowrap;transition:opacity .2s,background .2s}
 .topnav a:hover,.topnav a:focus-visible{opacity:1;background:rgba(43,52,102,.07)}
 .topnav a.on{opacity:1;background:rgba(43,52,102,.10)}
-#course,#me,#trial,#test,#faq{scroll-margin-top:50.4px}
+#course,#me,#trial,#faq{scroll-margin-top:0}
 
 /*cta-like-trial*/
 .trial2{overflow-x:clip;overflow-y:visible}
@@ -714,11 +714,18 @@ document.querySelectorAll('.faq-q').forEach(function(q){
 })();
 </script>
 <script>
-(function(){var ok={course:1,me:1,trial:1,test:1,faq:1};
-function go(){var h=decodeURIComponent(location.hash.slice(1));if(!ok[h])return;var el=document.getElementById(h);if(!el)return;
+(function(){var ok={course:1,me:1,trial:1,test:1,faq:1},stop=false;
+function hid(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return''}}
+function go(){var h=hid();if(!ok[h])return;var el=document.getElementById(h);if(!el)return;
  if(h==='test'&&window.__testGo){window.__testGo();return}
- var m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;window.scrollTo({top:Math.round(el.getBoundingClientRect().top+window.pageYOffset-m),behavior:'instant'})}
-window.addEventListener('load',function(){if(location.hash){go();setTimeout(go,500)}});
+ var m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+ window.scrollTo({top:Math.round(el.getBoundingClientRect().top+window.pageYOffset-m),behavior:'instant'})}
+['wheel','touchstart','keydown','mousedown'].forEach(function(t){window.addEventListener(t,function(){stop=true},{passive:true,once:true})});
+if(ok[hid()]){go();var t0=Date.now(),ro;
+ var end=function(){if(ro){ro.disconnect();ro=null}};
+ if(window.ResizeObserver){ro=new ResizeObserver(function(){if(stop||Date.now()-t0>8000){end();return}go()});ro.observe(document.body)}
+ window.addEventListener('load',function(){if(!stop)go()});
+ setTimeout(end,8000)}
 })();
 </script>
 </body></html>
